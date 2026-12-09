@@ -1,0 +1,4 @@
+d=3 Jordan block, cyclic p1: |X_T - RK4| = 9.6e-15; max derivative error = 7.9e-11; normalized |minor| over 200 draws: median 1.30e-01, max 7.31e-01, number exactly 0: 0
+d=4 random nonnormal, random p1: |X_T - RK4| = 2.0e-12; max derivative error = 7.0e-10; normalized |minor| over 200 draws: median 2.82e-03, max 1.54e-01, number exactly 0: 0
+d=5 random nonnormal, random p1: |X_T - RK4| = 1.1e-12; max derivative error = 3.5e-09; normalized |minor| over 200 draws: median 9.18e-07, max 1.03e-02, number exactly 0: 0
+d=3 Jordan block, NON-cyclic p1 (control): |X_T - RK4| = 3.3e-15; max derivative error = 4.4e-11; normalized |minor| over 200 draws: median 0.00e+00, max 0.00e+00, number exactly 0: 200

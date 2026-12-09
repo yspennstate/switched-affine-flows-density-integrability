@@ -1,0 +1,11 @@
+512 exact binary control paths; all 22528 nontrivial translated points outside support box.
+s=1, lambda0=1; h^-s L2 norm on [0,h]: 3.64605 15.9066 63.9766 255.994
+s=1, lambda0=3/2; h^-s L2 norm on [0,h]: 0.623465 0.701601 0.706762 0.707085
+s=1, lambda0=2; h^-s L2 norm on [0,h]: 0.12513 0.0357683 0.00901614 0.0022552
+s=3/2, lambda0=3/2; h^-s L2 norm on [0,h]: 2.49386 11.2256 45.2327 181.014
+s=3/2, lambda0=2; h^-s L2 norm on [0,h]: 0.50052 0.572293 0.577033 0.57733
+s=3/2, lambda0=5/2; h^-s L2 norm on [0,h]: 0.107266 0.030958 0.00780792 0.00195305
+s=3, lambda0=3; h^-s L2 norm on [0,h]: 1.52465 7.08578 28.6042 114.482
+s=3, lambda0=7/2; h^-s L2 norm on [0,h]: 0.346265 0.404162 0.407992 0.408232
+s=3, lambda0=4; h^-s L2 norm on [0,h]: 0.0798532 0.0233814 0.00590191 0.00147636
+Critical limits agree with 1/sqrt(2*lambda0-1), including noninteger smoothness.

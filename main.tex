@@ -1,0 +1,588 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Leb}{\mathrm{Leb}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+
+\title[Sharp integrability for switching between two affine flows]{Sharp $L^p$ and Sobolev integrability of invariant densities for random switching between two affine flows with a common linear part}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+A point of $\R^d$ follows $\dot x=A(x-p_I)$, where $A$ is a fixed matrix whose eigenvalues have negative real parts, $p_0=0$, $p_1$ is a cyclic vector of $A$, and the label $I\in\{0,1\}$ is a Markov chain which leaves state $i$ at rate $\lambda_i$. Put $D=-\tr A$, let $\chi$ be the largest of the numbers $-\operatorname{Re}\zeta$ over the eigenvalues $\zeta$ of $A$, and put $\lambda=\min(\lambda_0,\lambda_1)$. We prove that for $1<p<\infty$ both stationary mode densities belong to $L^p(\R^d)$ if and only if $\lambda>D(1-1/p)$, and that the density of every mode whose rate is at most $D(1-1/p)$ is not in $L^p$. If $-\chi$ is an eigenvalue of $A$, both densities belong to the Sobolev space $W^{s,p}$ ($s>0$, $1\le p<\infty$) if and only if $\lambda>D(1-1/p)+s\chi$, and they have $C^k$ versions if and only if $\lambda>D+k\chi$; this shows that the sufficient condition of Bena\"im and Bichard for $C^k$ densities is sharp in that case, which includes the planar diagonal model of Bakhtin, Hurth, Lawley and Mattingly. For every $A$, $1<p<\infty$ and $0<sp<d$, membership of the density of mode $i$ in $W^{s,p}$ forces $\lambda_i>D(1-1/p)+sD/d$. If every eigenvalue of $A$ has the same real part $-a$, for instance if $A=-aI+K$ with $K$ skew-symmetric, the $W^{s,p}$ threshold $\lambda>D(1-1/p)+sa$ is exact for $1<p<\infty$ whenever $sp\le d$. For every $A$, both densities have continuous versions if and only if $\lambda>D$. For Malrieu's rotating planar example this gives $W^{1,2}$ and continuity exactly when $\lambda>2$, a partial answer to Malrieu's question on the smoothness of such densities. The thresholds for higher derivatives of the rotating example remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $d\ge1$ and let $A$ be a real $d\times d$ matrix whose eigenvalues all have negative real part. Put $p_0=0$, fix $p_1\in\R^d$, and let
+\[
+F_i(x)=A(x-p_i),\qquad \Phi_i^t(x)=p_i+e^{tA}(x-p_i)\qquad(i=0,1,\ t\in\R)
+\]
+be the two affine vector fields and their flows. Let $(I_t)$ be the Markov chain on $\{0,1\}$ which jumps from $i$ to $1-i$ at rate $\lambda_i>0$, and let $X_t\in\R^d$ solve $\dot X_t=F_{I_t}(X_t)$. The pair $(X_t,I_t)$ is a piecewise deterministic Markov process. We assume throughout
+\begin{equation*}
+\tag{C}\label{eq:C}
+p_1,\ Ap_1,\ \dots,\ A^{d-1}p_1\ \text{ span }\R^d ,
+\end{equation*}
+and we write
+\[
+D=-\tr A>0,\qquad \chi=\max\{-\operatorname{Re}\zeta:\ \zeta\in\operatorname{spec}A\}>0,
+\]
+\[
+\lambda=\min(\lambda_0,\lambda_1),\qquad \Lambda=\max(\lambda_0,\lambda_1).
+\]
+The process has a unique stationary probability $\mu$ on $\R^d\times\{0,1\}$ (Proposition~\ref{prop:stationary}); $\mu_i=\mu(\cdot\times\{i\})$ is absolutely continuous for all rates (Theorem~\ref{thm:Lp}), and $\rho_i=d\mu_i/dx$ denotes its density, extended by zero off the compact support. Membership of $\rho_i$ in a function space means membership of some version of it.
+
+This model was singled out by Malrieu~\cite[Example~4.7]{Mal15} with $d=2$,
+\begin{equation}\label{eq:malrieu}
+A=\begin{pmatrix}-1&-1\\ 1&-1\end{pmatrix},\qquad p_1=\begin{pmatrix}1\\0\end{pmatrix},
+\end{equation}
+who observed that the density blows up at the origin when $\lambda_0$ is small and asked~\cite[Open question~4]{Mal15}: ``What can be said on the smoothness of the density of the invariant measure of such processes?'' For~\eqref{eq:malrieu}, $D=2$ and $\chi=1$. The planar diagonal case $A=\operatorname{diag}(-\alpha,-\beta)$, $\alpha>\beta>0$, $p_1=(1,1)$, is the model of Bakhtin, Hurth, Lawley and Mattingly~\cite{BHLM21}; there $D=\alpha+\beta$ and $\chi=\alpha$.
+
+\begin{theorem}\label{thm:Lp}
+Assume \eqref{eq:C}.
+\begin{enumerate}
+\item[(a)] For all $\lambda_0,\lambda_1>0$ the measures $\mu_0,\mu_1$ are absolutely continuous.
+\item[(b)] Let $1<p<\infty$. Then $\rho_0,\rho_1\in L^p(\R^d)$ if and only if $\lambda>D(1-1/p)$.
+\item[(c)] Let $1<p<\infty$ and $i\in\{0,1\}$. If $\lambda_i\le D(1-1/p)$, then $\rho_i\notin L^p(\R^d)$. In particular, when $\lambda=D(1-1/p)$, the density of each mode $i$ with $\lambda_i=\lambda$ is not in $L^p$.
+\end{enumerate}
+\end{theorem}
+
+For noninteger $s>0$, $W^{s,p}(\R^d)$ denotes the Sobolev--Slobodeckij space (Section~\ref{sec:spaces}); $C^k_b(\R^d)$ is the space of $C^k$ functions whose derivatives of order at most $k$ are bounded.
+
+\begin{theorem}\label{thm:sobolev}
+Assume \eqref{eq:C}.
+\begin{enumerate}
+\item[(a)] Let $s\ge0$ and $1\le p<\infty$. If $\lambda>D(1-1/p)+s\chi$, then $\rho_0,\rho_1\in W^{s,p}(\R^d)$. Let $k\ge0$ be an integer. If $\lambda>D+k\chi$, then $\rho_0,\rho_1$ have versions in $C^k_b(\R^d)$.
+\item[(b)] Let $-\gamma<0$ be a real eigenvalue of $A$ and $i\in\{0,1\}$. If $\rho_i\in W^{s,p}(\R^d)$ for some $s>0$ and $1\le p<\infty$, then $\lambda_i>D(1-1/p)+s\gamma$. If $\rho_i$ has a version in $C^k(\R^d)$ for some integer $k\ge0$, then $\lambda_i>D+k\gamma$.
+\item[(c)] Consequently, if $-\chi$ is an eigenvalue of $A$, then for $s>0$ and $1\le p<\infty$
+\[
+\rho_0,\rho_1\in W^{s,p}(\R^d)\iff \lambda>D(1-1/p)+s\chi ,
+\]
+and for every integer $k\ge0$, $\rho_0,\rho_1$ have $C^k$ versions if and only if $\lambda>D+k\chi$.
+\end{enumerate}
+\end{theorem}
+
+The $C^k$ statement in (a) is Theorem~2.2 of Bena\"im and Bichard~\cite{BB25} (stated there for $d\ge2$); we include it because the same proof gives it. Part~(c) with $k=0$ says that continuity holds exactly when $\lambda>D$; it says nothing about boundedness at $\lambda=D$ (Remark~\ref{rem:bounded} and Problem~1). Proposition~\ref{prop:mixed} gives the corresponding sharp thresholds for mixed derivatives when $A$ has a real eigenbasis.
+
+The necessity in Theorem~\ref{thm:sobolev}(b)--(c) comes from the jump of $\rho_i$ across the supporting hyperplane $\{\ell(x-p_i)=0\}$ at the focus, which lies on the boundary of the support; these thresholds concern $W^{s,p}(\R^d)$ and $C^k(\R^d)$ and do not by themselves decide regularity on the interior of the support (compare~\cite[Theorem~2]{BHLM21}).
+
+For every $A$ the Sobolev embedding gives a second necessary condition, which sees the average contraction rate $D/d$ instead of a real eigenvalue: by Proposition~\ref{prop:embedding}, if $1<p<\infty$, $0<sp<d$ and $\rho_i\in W^{s,p}(\R^d)$, then $\lambda_i>D(1-1/p)+sD/d$. Since $D/d\le\chi$, with equality exactly when all eigenvalues of $A$ have the same real part, this is sharp in that case.
+
+\begin{theorem}\label{thm:similarity}
+Assume \eqref{eq:C}.
+\begin{enumerate}
+\item[(a)] Suppose that every eigenvalue of $A$ has real part $-a$ for some $a>0$, for instance $A=-aI+K$ with $K^{\mathsf T}=-K$; thus $D=da$ and $\chi=a$. Let $1<p<\infty$ and $s>0$ with $sp\le d$. Then $\rho_0,\rho_1\in W^{s,p}(\R^d)$ if and only if $\lambda>D(1-1/p)+sa$. More precisely, if $\rho_i\in W^{s,p}(\R^d)$ then $\lambda_i>D(1-1/p)+sa$.
+\item[(b)] $\rho_0,\rho_1$ have continuous versions if and only if $\lambda>D$. More precisely, if $\rho_i$ has a continuous version then $\lambda_i>D$.
+\item[(c)] If $A$ has no real eigenvalue (for instance $A=-aI+K$ as in~(a) with $\ker K=\{0\}$) and $\lambda_i\le D$, there are $c,r_0>0$ with $\rho_i(x)\ge c\log(r_0/|x-p_i|)$ for almost every $x$ with $|x-p_i|<r_0$; in particular $\rho_i$ is not essentially bounded on any neighbourhood of $p_i$.
+\end{enumerate}
+\end{theorem}
+
+Part~(b) holds for every Hurwitz $A$ satisfying~\eqref{eq:C}: if $A$ has a real eigenvalue, necessity is Theorem~\ref{thm:sobolev}(b) with $k=0$, and otherwise it follows from~(c). In~(a), the case $sp<d$ is Proposition~\ref{prop:embedding}, and the case $sp=d$ uses~(c) when $A$ has no real eigenvalue.
+
+\begin{corollary}\label{cor:malrieu}
+For Malrieu's example~\eqref{eq:malrieu}, with $\lambda_i$ the rate of leaving mode $i$:
+\begin{enumerate}
+\item[(i)] for $1<p<\infty$, $\rho_0,\rho_1\in L^p$ if and only if $\lambda>2-2/p$;
+\item[(ii)] for $1<p<\infty$ and $0<s\le 2/p$, $\rho_0,\rho_1\in W^{s,p}$ if and only if $\lambda>2-2/p+s$; in particular $\rho_0,\rho_1\in W^{1,p}$ for $1<p<2$ if and only if $\lambda>3-2/p$, and $\rho_0,\rho_1\in W^{1,2}$ if and only if $\lambda>2$;
+\item[(iii)] $\rho_0,\rho_1$ have continuous versions if and only if $\lambda>2$, and if $\lambda_i\le2$ then $\rho_i$ is unbounded near $p_i$, with $\rho_i(x)\ge c\log(r_0/|x-p_i|)$ a.e.\ near $p_i$.
+\end{enumerate}
+\end{corollary}
+
+Proposition~\ref{prop:image} adds that, in this example, $\rho_1$ is also unbounded near every point $\Phi^s_1(0)$, $s>0$, of the mode-one orbit from the origin when $\lambda_0\le1$, a quantitative form of a remark of Malrieu~\cite[Example~4.7]{Mal15}.
+
+\begin{remark}[Reductions]\label{rem:reductions}
+(1) If \eqref{eq:C} fails, let $H=\operatorname{span}\{A^jp_1:j\ge0\}$. Then $AH=H$, the stationary law is carried by $H\times\{0,1\}$ (by~\eqref{eq:past} below, since $A^jAp_1\in H$), and on $H$ the process is the same model with $A|_H$, for which $p_1$ is cyclic. Theorems~\ref{thm:Lp}--\ref{thm:similarity} therefore hold for the densities with respect to Lebesgue measure on $H$, with $d$, $D$, $\chi$ replaced by $\dim H$, $-\tr(A|_H)$ and $\chi_H=\max\{-\operatorname{Re}\zeta:\zeta\in\operatorname{spec}(A|_H)\}$. This is the reduction of Bena\"im and Bichard~\cite[Lemma~1.1 and Remark~2.4]{BB25}.
+(2) If $P$ is invertible, $Y=PX$ follows the same model with $PAP^{-1}$ and $Pp_1$, and its densities are $|\det P|^{-1}\rho_i(P^{-1}\cdot)$. Linear changes of variables preserve $L^p$, $W^{s,p}$ and $C^k$, and the hypotheses of Theorems~\ref{thm:Lp}--\ref{thm:similarity} depend only on the spectrum of $A$ and on~\eqref{eq:C}, which $P$ preserves. In particular, for $d=2$ every Hurwitz $A$ satisfying~\eqref{eq:C} falls under Theorem~\ref{thm:sobolev}(c) (real eigenvalues) or Theorem~\ref{thm:similarity} (nonreal eigenvalues $-a\pm i\omega$, real Jordan form $-aI+\omega J$).
+\end{remark}
+
+\begin{remark}[The joint quantifier]\label{rem:quantifier}
+The theorems concern both densities at once: a condition on $\lambda_i$ alone does not decide whether $\rho_i$ belongs to a given space. For $d=1$, $A=-1$, $p_1=1$, the stationary densities are (see~\cite[Example~4.6]{Mal15})
+\begin{equation}\label{eq:beta}
+\rho_0(x)=c_0x^{\lambda_0-1}(1-x)^{\lambda_1},\qquad \rho_1(x)=c_1x^{\lambda_0}(1-x)^{\lambda_1-1}\qquad(0<x<1).
+\end{equation}
+With $(\lambda_0,\lambda_1)=(1/4,8)$, the condition on $\lambda_1$ alone, $\lambda_1>D(1-1/2)+\chi=3/2$ for $W^{1,2}$, holds, but $\rho_1'(x)\sim c x^{-3/4}$ at $0$, so $\rho_1\notin W^{1,2}$; the joint condition $\lambda>3/2$ fails, as it must. Theorem~\ref{thm:sobolev}(b) and Theorem~\ref{thm:Lp}(c) give only the necessary direction for each mode separately.
+\end{remark}
+
+\subsection*{Prior work}
+In dimension one the stationary law is explicit: it is given by the beta densities~\eqref{eq:beta}, recorded in~\cite[Example~4.6]{Mal15} with references to earlier work there, and Bakhtin, Hurth and Mattingly~\cite{BHM15} describe the singularities of one-dimensional switched flows in general. For the planar diagonal model, Bakhtin, Hurth, Lawley and Mattingly prove that $\rho_0$ is unbounded near $0$ if $\lambda_0<\alpha+\beta$ and unbounded along a boundary curve if $\lambda_1<\beta$~\cite[Theorem~1]{BHLM21}, that $\rho_0$ is bounded on the interior of the support if $\lambda_0>\alpha+\beta$ and $\lambda_1>\beta$~\cite[Theorem~2]{BHLM21}, and they leave the critical cases open~\cite[Remark~1]{BHLM21}. Bena\"im and Tough prove that the lower semicontinuous stationary density is $+\infty$ on suitable invariant sets when the exit rate is at most the volume contraction rate~\cite[Theorem~2.11]{BT25} and that the density is $C^k$ for sufficiently fast switching under a bracket condition~\cite[Theorem~2.8]{BT25}, which they note applies to~\eqref{eq:malrieu}~\cite[discussion after Example~2.12]{BT25}; in~\cite[Example~4.18]{BT24} they treat a family of switched affine fields with a common matrix containing~\eqref{eq:malrieu}, obtaining a lower semicontinuous density and $\rho_i(p_i)=\infty$ when the exit rate of mode $i$ is at most $-\tr A$, and call this a partial answer to Malrieu's question. For the present model in $d\ge2$, Bena\"im and Bichard record, as a consequence of earlier general results (Bakhtin and Hurth~\cite{BH12}; Bena\"im, Le Borgne, Malrieu and Zitt~\cite{BLMZ15}; Bena\"im, Hurth and Strickler~\cite[Corollary~2.7]{BHS18}; \cite[Theorem~4.5]{BT24}), existence, uniqueness and absolute continuity of the stationary law and positivity of a lower semicontinuous version of the density exactly on the interior of the accessible set~\cite[Proposition~2.1]{BB25}, and they prove that $\rho$ is $C^r$ when $\lambda>D+r\chi$~\cite[Theorem~2.2]{BB25}. Our sufficiency proof is an $L^p$ and Sobolev version of their decomposition of the transition into a regularizing part and a small remainder~\cite[Lemma~3.3]{BB25}; the method is due to them.
+
+\subsection*{Contribution}
+Beyond the work cited above, we prove the exact $L^p$ threshold of Theorem~\ref{thm:Lp} for $1<p<\infty$ in every dimension, including failure at equality; the matching necessary conditions of Theorem~\ref{thm:sobolev}(b), which make the condition of~\cite[Theorem~2.2]{BB25} sharp for every order $k$ whenever the fastest eigenvalue is real (in particular in the model of~\cite{BHLM21}, where continuity of both densities holds exactly when $\lambda>\alpha+\beta$), together with the $W^{s,p}$ thresholds for $1\le p<\infty$; the necessary condition of Proposition~\ref{prop:embedding} for every $A$; and the exact $W^{s,p}$ thresholds up to the critical index $sp=d$ in Theorem~\ref{thm:similarity} when all eigenvalues of $A$ have the same real part, which for~\eqref{eq:malrieu} give $L^p$, $W^{s,p}$ ($sp\le2$) and $W^{1,2}$ exactly. This is a partial answer to Malrieu's Open question~4. The continuity statement of Corollary~\ref{cor:malrieu}(iii) also follows by combining~\cite[Theorem~2.2]{BB25} with~\cite[Example~4.18(iii)]{BT24}, or with~\cite[Theorem~2.11 and the discussion after Example~2.12]{BT25}. More generally, once Lemma~\ref{lem:interior} places $p_i$ in the interior of the accessible set, \cite[Theorem~2.11]{BT25} applied to $\Gamma=\{p_i\}$ shows that the lower semicontinuous version of $\rho_i$ is $+\infty$ at $p_i$ when $\lambda_i\le D$; this is the qualitative content of Theorem~\ref{thm:similarity}(b)--(c) when $A$ has no real eigenvalue. The part of that theorem not contained in~\cite{BT25} is the logarithmic rate of Lemma~\ref{lem:lower}, which is what the case $sp=d$ of Theorem~\ref{thm:similarity}(a) needs. Thresholds for derivatives of order $s>2/p$ in the rotating example are not settled here.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The stationary law}
+Put $b=-Ap_1$. Since $p_0=0$, $F_{I_t}(X_t)=AX_t+b\,\mathbf 1\{I_t=1\}$, so for $t\ge0$
+\begin{equation}\label{eq:voc}
+X_t=e^{tA}X_0+Z_t,\qquad Z_t=\int_0^t e^{(t-u)A}\,b\,\mathbf 1\{I_u=1\}\,du .
+\end{equation}
+Given $I_0=i$, the pair $(Z_t,I_t)$ is a function of the label path on $[0,t]$ and is independent of $X_0$, because the switching rates do not depend on the position.
+
+\begin{proposition}\label{prop:stationary}
+Let $(I_t)_{t\in\R}$ be the stationary two-sided label chain and
+\begin{equation}\label{eq:past}
+X_0=\int_{-\infty}^0 e^{-uA}\,b\,\mathbf 1\{I_u=1\}\,du .
+\end{equation}
+\begin{enumerate}
+\item[(i)] The law $\mu$ of $(X_0,I_0)$ is the unique stationary probability of $(X_t,I_t)$, and $\mu_i(\R^d)=\pi_i:=\lambda_{1-i}/(\lambda_0+\lambda_1)$.
+\item[(ii)] $\mu$ is carried by the closed ball of radius $R_0=|b|\int_0^\infty\|e^{tA}\|\,dt$ about $0$.
+\item[(iii)] If $\ell$ is a real row vector with $\ell A=-\gamma\ell$, $\gamma>0$, then $\ell x$ lies between $0$ and $\ell p_1$ for $\mu$-a.e.\ $(x,i)$, and $\ell p_1\neq0$ under~\eqref{eq:C}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Define $X_t=\int_{-\infty}^te^{(t-u)A}b\mathbf 1\{I_u=1\}du$; this converges since $\|e^{tA}\|$ decays exponentially, solves $\dot X_t=AX_t+b\mathbf 1\{I_t=1\}=F_{I_t}(X_t)$, and $(X_t,I_t)$ is stationary. So $\mu$ is stationary. Let $\nu$ be any stationary probability and start the process from $\nu$. The label marginal of $\nu$ is the stationary law $\pi$ of the label chain, so the label path on $[0,t]$ is a stationary chain. By~\eqref{eq:voc}, $X_t-Z_t=e^{tA}X_0\to0$ in probability, and by time shift $(Z_t,I_t)$ has the law of $(W_t,I'_0)$, where $I'$ is the two-sided stationary chain and $W_t=\int_{-t}^0e^{-uA}b\mathbf 1\{I'_u=1\}du$. As $t\to\infty$, $W_t$ converges almost surely to the integral~\eqref{eq:past} built from $I'$. Hence $(X_t,I_t)\to\mu$ in law, and $\nu=\mu$. (ii) is immediate from~\eqref{eq:past}. (iii) $\ell e^{-uA}b=e^{\gamma u}\ell b$ and $\ell b=-\ell Ap_1=\gamma\ell p_1$, so $\ell X_0=\ell p_1\int_{-\infty}^0\gamma e^{\gamma u}\mathbf 1\{I_u=1\}du$, a number between $0$ and $\ell p_1$. If $\ell p_1=0$ then $\ell A^jp_1=(-\gamma)^j\ell p_1=0$ for all $j$, so $\ell=0$ by~\eqref{eq:C}.
+\end{proof}
+
+\begin{lemma}[Last entry]\label{lem:lastentry}
+For $i\in\{0,1\}$ and every Borel set $E\subset\R^d$,
+\[
+\mu_i(E)=\lambda_{1-i}\int_0^\infty e^{-\lambda_it}\,\mu_{1-i}\big(\Phi_i^{-t}E\big)\,dt .
+\]
+If $\mu_{1-i}$ has density $\rho_{1-i}$, then $\rho_i(x)=\lambda_{1-i}\int_0^\infty e^{(D-\lambda_i)t}\rho_{1-i}(\Phi_i^{-t}x)\,dt$ for a.e.\ $x$.
+\end{lemma}
+
+This is the identity of Bakhtin, Hurth and Mattingly~\cite[Lemma~2]{BHM15}, used in~\cite[Section~5]{BHLM21}; we include the short proof for the present model.
+
+\begin{proof}
+Use the representation of Proposition~\ref{prop:stationary}. On $\{I_0=i\}$ let $\tau>0$ be the time elapsed since the label last entered $i$. Then $X_0=\Phi_i^\tau(X_{-\tau})$, where $X_{-\tau}=\int_0^\infty e^{vA}b\mathbf 1\{I_{-\tau-v}=1\}dv$. A two-state chain is reversible, since $\pi_0\lambda_0=\pi_1\lambda_1$; so $\tilde I_v=I_{-v}$ is again the stationary chain with the same rates. For $\tilde I$, $\tau$ is the first jump time from $\tilde I_0=i$, which is exponential with rate $\lambda_i$, and by the strong Markov property the path $(\tilde I_{\tau+v})_{v\ge0}$ is a chain started at $1-i$, independent of $\tau$. Since $X_{-\tau}$ is the functional $\int_0^\infty e^{vA}b\mathbf 1\{\tilde I_{\tau+v}=1\}dv$ of this path, and the same functional of $\tilde I$ given $\tilde I_0=1-i$ has law $\mu_{1-i}/\pi_{1-i}$ by~\eqref{eq:past}, we obtain
+\[
+\mu_i(E)=\pi_i\int_0^\infty\lambda_ie^{-\lambda_it}\,\frac{\mu_{1-i}(\Phi_i^{-t}E)}{\pi_{1-i}}\,dt ,
+\]
+and $\pi_i\lambda_i=\pi_{1-i}\lambda_{1-i}$. The density form follows by Tonelli, since $(\Phi_i^t)_\#(\rho\,dx)$ has density $e^{Dt}\rho(\Phi_i^{-t}\cdot)$.
+\end{proof}
+
+\begin{remark}[Numerical check]\label{rem:num-beta}
+The program \file{code/check_beta_law.py} (output in \file{data/beta_law.txt}) evaluates the beta densities of~\cite[Example~4.6]{Mal15} for $d=1$, including unequal contraction rates. At $36$ interior points it finds relative residuals at most $2.1\times10^{-15}$ in both stationary forward equations, and it confirms the density form of Lemma~\ref{lem:lastentry} by an independent tanh--sinh quadrature in $t$ with relative error at most $7.9\times10^{-12}$. It also tabulates the endpoint exponents behind Remark~\ref{rem:quantifier}.
+\end{remark}
+
+\subsection{Function spaces and differences}\label{sec:spaces}
+For an integer $m\ge0$ and $1\le p\le\infty$ let $\|f\|_{m,p}=\sum_{j\le m}\|\,|D^jf|\,\|_p$, where $D^jf$ is the tensor of $j$th derivatives and $|\cdot|$ the Euclidean (Hilbert--Schmidt) norm of a tensor; for $p<\infty$ this is a norm on $W^{m,p}(\R^d)$, and for $p=\infty$, restricted to $C^m$ functions, it is the norm of $C^m_b(\R^d)$. For noninteger $s=m+\sigma$, $0<\sigma<1$, and $1\le p<\infty$, $W^{s,p}(\R^d)$ consists of the $f\in W^{m,p}$ whose derivatives of order $m$ have finite Gagliardo seminorm $\big(\iint|g(x)-g(y)|^p|x-y|^{-d-\sigma p}dx\,dy\big)^{1/p}$~\cite[Section~2]{DPV12}. For a vector-valued $g\in L^p$ and $t>0$ let
+\[
+\omega_p(g,t)=\sup_{|h|\le t}\|g-g(\cdot-h)\|_p .
+\]
+
+\begin{lemma}\label{lem:equivnorm}
+Let $0<\sigma<1$ and $1\le p<\infty$. There is $C=C(d,\sigma,p)$ such that for every $g\in L^p(\R^d;\R^N)$
+\[
+C^{-1}\iint\frac{|g(x)-g(y)|^p}{|x-y|^{d+\sigma p}}\,dx\,dy\ \le\ \int_0^\infty\big(t^{-\sigma}\omega_p(g,t)\big)^p\frac{dt}{t}\ \le\ C\iint\frac{|g(x)-g(y)|^p}{|x-y|^{d+\sigma p}}\,dx\,dy .
+\]
+Hence $N_s(f)=\|f\|_{m,p}+\big(\int_0^\infty(t^{-\sigma}\omega_p(D^mf,t))^pdt/t\big)^{1/p}$ is an equivalent norm on $W^{s,p}(\R^d)$, $s=m+\sigma$.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_hg=g-g(\cdot-h)$; the double integral is $\int\|\Delta_hg\|_p^p|h|^{-d-\sigma p}dh$. The left inequality follows from $\|\Delta_hg\|_p\le\omega_p(g,|h|)$ and polar coordinates. For the right one, $\Delta_hg=\Delta_kg+(\Delta_{h-k}g)(\cdot-k)$ gives $\|\Delta_hg\|_p^p\le2^{p-1}(\|\Delta_kg\|_p^p+\|\Delta_{h-k}g\|_p^p)$; averaging over $k\in B(0,t)$ for $|h|\le t$ yields $\omega_p(g,t)^p\le Ct^{-d}\int_{|k|<2t}\|\Delta_kg\|_p^pdk$. Multiply by $t^{-\sigma p-1}$, integrate in $t$ and use $\int_{|k|/2}^\infty t^{-d-\sigma p-1}dt=C|k|^{-d-\sigma p}$.
+\end{proof}
+
+For a fixed nonzero vector $v$ and $h>0$ put $\Delta_hf=f-f(\cdot-hv)$, and let $\partial_v$ denote the derivative in direction $v$.
+
+\begin{lemma}\label{lem:difference}
+Let $m\ge0$ be an integer, $0\le\sigma<1$, $s=m+\sigma$.
+\begin{enumerate}
+\item[(a)] If $1\le p<\infty$ and $f\in W^{s,p}(\R^d)$ (with $W^{m,p}$ if $\sigma=0$), then $\|\Delta_h^{m+1}f\|_p=o(h^s)$ as $h\downarrow0$.
+\item[(b)] If $f\in C^m(\R^d)$ has compact support, then $\|\Delta_h^{m+1}f\|_\infty=o(h^m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $f\in W^{m,p}$, $\Delta_h^mf(x)=\int_{[0,h]^m}(\partial_v^mf)(x-(u_1+\dots+u_m)v)\,du$ a.e.\ (true for smooth $f$, and both sides are continuous from $W^{m,p}$ to $L^p$). Applying one more difference and Minkowski's inequality,
+$\|\Delta_h^{m+1}f\|_p\le h^m\|\Delta_h\partial_v^mf\|_p\le (|v|h)^m\omega_p(D^mf,|v|h)$, since $\Delta_h\partial_v^mf=(D^mf-D^mf(\cdot-hv))[v,\dots,v]$ has pointwise norm at most $|v|^m|D^mf-D^mf(\cdot-hv)|$. As $v$ is fixed, it suffices to show $\omega_p(D^mf,t)=o(t^\sigma)$ as $t\downarrow0$. If $\sigma=0$, $\omega_p(D^mf,t)\to0$ by continuity of translation in $L^p$. If $\sigma>0$, $\omega_p(D^mf,\cdot)$ is nondecreasing, so $(2t)^{-\sigma p}\omega_p(D^mf,t)^p\log2\le\int_t^{2t}(u^{-\sigma}\omega_p(D^mf,u))^pdu/u\to0$ by Lemma~\ref{lem:equivnorm}. Part~(b) is the same computation in the supremum norm, using uniform continuity of $D^mf$.
+\end{proof}
+
+We also use the Sobolev embedding: for $1<p<\infty$, $t>0$ and $tp<d$,
+\begin{equation}\label{eq:embedding}
+W^{t,p}(\R^d)\subset L^q(\R^d),\qquad \tfrac1q=\tfrac1p-\tfrac td .
+\end{equation}
+For integer $t$ this is~\cite[Theorem~4.12, Part~I, Case~C]{AF03}, which gives $W^{t,p}\subset L^q$ for all $p\le q\le dp/(d-tp)$. For $t=m+\sigma$ with $0<\sigma<1$: if $|\beta|=m$ then $D^\beta g\in W^{\sigma,p}\subset L^{q_0}$ with $1/q_0=1/p-\sigma/d$ by~\cite[Theorem~6.5]{DPV12}; if $|\beta|<m$ then $D^\beta g\in W^{m-|\beta|,p}\subset L^{q_0}$ by the integer case, since $1/p-(m-|\beta|)/d\le 1/q_0\le1/p$. Thus $g\in W^{m,q_0}$ with $mq_0<d$, and the integer case gives $g\in L^q$ with $1/q=1/q_0-m/d$.
+
+\subsection{Two measure-theoretic lemmas}
+
+\begin{lemma}\label{lem:analytic}
+A real-analytic function on $\R^n$ that is not identically zero vanishes only on a Lebesgue-null set.
+\end{lemma}
+
+\begin{proof}
+By the identity theorem it does not vanish identically on any open box, and on each box with rational corners its zero set is null by Bena\"im and Bichard~\cite[Lemma~4.1]{BB25}.
+\end{proof}
+
+\begin{lemma}\label{lem:pushforward}
+Let $U\subset\R^n$ be open, $n\ge d$, and $F\in C^1(U;\R^d)$ with $\operatorname{rank}DF=d$ almost everywhere on $U$. Then $F_\#(g\,ds)$ is absolutely continuous for every $g\in L^1(U)$.
+\end{lemma}
+
+\begin{proof}
+The set $U'$ where the rank is $d$ is open and $|U\setminus U'|=0$. Near $s^*\in U'$ split $s=(s',s'')$ with $\partial_{s'}F(s^*)$ invertible; then $\Psi(s)=(F(s),s'')$ is a $C^1$ diffeomorphism of a neighbourhood $V$ of $s^*$ onto an open set. Cover $U'$ by countably many such $V_k$ and partition it into Borel sets $W_k\subset V_k$. If $|E|=0$, then $\int_{F^{-1}(E)\cap W_k}|g|\,ds=\int_{\Psi(W_k)\cap(E\times\R^{n-d})}|g\circ\Psi^{-1}|\,|\det D\Psi^{-1}|=0$.
+\end{proof}
+
+The same submersion step appears in the proof of~\cite[Lemma~3.8]{BB25}.
+
+\section{Necessary conditions}\label{sec:necessity}
+
+Fix $i$. By Proposition~\ref{prop:stationary}(i)--(ii) there is $R>0$ such that the open ball $B=B(p_i,R)$ has $\mu_i(B)>0$. Put
+\[
+E_T=\Phi_i^T(B)=p_i+e^{TA}(B-p_i),\qquad |E_T|=e^{-DT}|B| .
+\]
+If $X_0\in B$, $I_0=i$ and the label does not jump on $[0,T]$, then $X_T\in E_T$ and $I_T=i$; given $I_0=i$ the no-jump event has probability $e^{-\lambda_iT}$ and is independent of $X_0$. By stationarity,
+\begin{equation}\label{eq:noswitch}
+\mu_i(E_T)\ge e^{-\lambda_iT}\mu_i(B)\qquad(T\ge0).
+\end{equation}
+This no-switch lower bound is the mechanism behind the unboundedness results of~\cite[Theorem~1]{BHLM21} and~\cite[Theorem~2.11]{BT25}; here it is combined with H\"older's inequality and with finite differences.
+
+\begin{proposition}\label{prop:Lpnec}
+Let $1<p<\infty$. If $\rho_i\in L^p(\R^d)$, then $\lambda_i>D(1-1/p)$.
+\end{proposition}
+
+\begin{proof}
+By H\"older, $\mu_i(E_T)\le|E_T|^{1-1/p}\|\rho_i\mathbf 1_{E_T}\|_p$. Since $|E_T|\to0$ and $|\rho_i|^p$ is integrable, $\|\rho_i\mathbf 1_{E_T}\|_p\to0$. With~\eqref{eq:noswitch}, $e^{-\lambda_iT}\mu_i(B)=o(e^{-D(1-1/p)T})$, which is impossible if $\lambda_i\le D(1-1/p)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Lp}]
+Part~(a) is proved in Section~\ref{sec:sufficiency}: the argument there with $Y=L^1(\R^d)$ ($s=0$, $p=1$) needs no condition on the rates and shows $\mu_i\ll\Leb$. Part~(c) is Proposition~\ref{prop:Lpnec}, and~(b) follows from~(c) and the case $s=0$ of Theorem~\ref{thm:sobolev}(a).
+\end{proof}
+
+The sets $E_T$ need not be nested, and the argument uses neither normality of $A$ nor any regularity of the support.
+
+\begin{proposition}\label{prop:halfspace}
+Let $\ell\neq0$ be a real row vector with $\ell A=-\gamma\ell$, $\gamma>0$.
+\begin{enumerate}
+\item[(a)] If $\rho_i\in W^{s,p}(\R^d)$ for some $s>0$ and $1\le p<\infty$, then $\lambda_i>D(1-1/p)+s\gamma$.
+\item[(b)] If $\rho_i$ has a version in $C^k(\R^d)$, $k\ge0$, then $\lambda_i>D+k\gamma$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Replacing $\ell$ by $-\ell$ if necessary, Proposition~\ref{prop:stationary}(iii) gives $\ell(x-p_i)\ge0$ for $\mu_i$-a.e.\ $x$, so $\rho_i=0$ a.e.\ on the open half-space $\{\ell(x-p_i)<0\}$; a continuous version vanishes there identically, and also off the compact support of $\mu_i$; in particular it has compact support, as Lemma~\ref{lem:difference}(b) requires. Fix $v$ with $\ell v=1$, write $s=m+\sigma$ with $m$ an integer and $0\le\sigma<1$ (in~(b), $m=k$, $\sigma=0$), and put
+\[
+h_T=(1+\|\ell\|R)\,e^{-\gamma T}.
+\]
+For $x\in E_T$ we have $x-p_i=e^{TA}(y-p_i)$ with $|y-p_i|<R$, and $\ell e^{TA}=e^{-\gamma T}\ell$, so $\ell(x-p_i)<\|\ell\|Re^{-\gamma T}$. Hence for $j\ge1$, $\ell(x-jh_Tv-p_i)<0$: every shifted point in the binomial expansion of $\Delta_{h_T}^{m+1}$ lies in the exterior half-space, and
+\[
+\Delta_{h_T}^{m+1}\rho_i=\rho_i\quad\text{a.e.\ on }E_T .
+\]
+By~\eqref{eq:noswitch}, H\"older's inequality (valid also for $p=1$ and $p=\infty$) and Lemma~\ref{lem:difference},
+\[
+e^{-\lambda_iT}\mu_i(B)\le\int_{E_T}\Delta^{m+1}_{h_T}\rho_i\le|E_T|^{1-1/p}\,\|\Delta^{m+1}_{h_T}\rho_i\|_p=o\big(e^{-[D(1-1/p)+s\gamma]T}\big),
+\]
+with $p=\infty$ and $s=k$ in~(b). This is impossible if $\lambda_i\le D(1-1/p)+s\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sobolev}]
+Part~(a) is proved in Section~\ref{sec:sufficiency}, (b) is Proposition~\ref{prop:halfspace}, and (c) combines them with $\gamma=\chi$.
+\end{proof}
+
+Proposition~\ref{prop:halfspace} needs a real eigenvalue. The Sobolev embedding~\eqref{eq:embedding} combined with Proposition~\ref{prop:Lpnec} gives a necessary condition for every $A$.
+
+\begin{proposition}\label{prop:embedding}
+Assume~\eqref{eq:C}, and let $1<p<\infty$, $s>0$ with $sp<d$, and $i\in\{0,1\}$.
+\begin{enumerate}
+\item[(a)] If $\rho_i\in W^{s,p}(\R^d)$, then $\lambda_i>D(1-1/p)+sD/d$.
+\item[(b)] $D/d\le\chi$, with equality if and only if every eigenvalue of $A$ has real part $-\chi$.
+\item[(c)] If every eigenvalue of $A$ has real part $-a$, then $\rho_0,\rho_1\in W^{s,p}(\R^d)$ if and only if $\lambda>D(1-1/p)+sa$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Define $r$ by $1/r=1/p-s/d$. Since $sp<d$ we have $1/r>0$, and since $1/r<1/p<1$ we have $1<p<r<\infty$. By~\eqref{eq:embedding} with $t=s$ and $q=r$, the version of $\rho_i$ that lies in $W^{s,p}(\R^d)$ also lies in $L^r(\R^d)$. Proposition~\ref{prop:Lpnec}, applied with the exponent $r\in(1,\infty)$ in place of $p$, gives
+\[
+\lambda_i>D(1-1/r)=D\Big(1-\frac1p+\frac sd\Big)=D(1-1/p)+s\,\frac Dd .
+\]
+(b) Let $\zeta_1,\dots,\zeta_d$ be the eigenvalues of $A$, repeated according to algebraic multiplicity. Then $D=-\tr A=\sum_{k=1}^d(-\operatorname{Re}\zeta_k)$, and each term is at most $\chi$, so $D\le d\chi$; equality holds if and only if $-\operatorname{Re}\zeta_k=\chi$ for every $k$.
+(c) Here $\chi=a$ and, by~(b), $D/d=a$. If $\rho_0,\rho_1\in W^{s,p}(\R^d)$, then~(a) for $i=0$ and $i=1$ gives $\lambda=\min(\lambda_0,\lambda_1)>D(1-1/p)+sa$. Conversely, if $\lambda>D(1-1/p)+sa=D(1-1/p)+s\chi$, then $\rho_0,\rho_1\in W^{s,p}(\R^d)$ by Theorem~\ref{thm:sobolev}(a).
+\end{proof}
+
+Part~(a) and Proposition~\ref{prop:halfspace} are not comparable in general. In the model of~\cite{BHLM21}, $D/d=(\alpha+\beta)/2<\alpha=\chi$, and Proposition~\ref{prop:halfspace} with $\gamma=\alpha$ is stronger. For eigenvalues $-2\pm i$ and $-1$, $D/d=5/3$ exceeds the only real rate $1$, and~(a) is stronger for $sp<3$.
+
+\begin{remark}[Boundedness at the critical rate]\label{rem:bounded}
+Theorem~\ref{thm:sobolev}(c) with $k=0$ concerns continuity. Boundedness at $\lambda_i=D$ is a different matter: in the example~\eqref{eq:beta} with $\lambda_0=1=D$, $\rho_0(x)=c_0(1-x)^{\lambda_1}$ on $(0,1)$ is bounded but has no continuous version, whereas when $A$ has no real eigenvalue Theorem~\ref{thm:similarity}(c) gives unboundedness at $\lambda_i=D$. For the model of~\cite{BHLM21} the question is open; see Problem~1.
+\end{remark}
+
+\begin{remark}[Numerical check]\label{rem:num-boundary}
+The program \file{code/check_real_boundary.py} (output in \file{data/real_boundary.txt}) performs two exact rational checks of the steps above. In eigen-coordinates of a planar system with contraction rates $(3,1)$ and switching at multiples of $\log2$, it follows all $512$ binary label sequences of $9$ steps, confirms that the states stay in the box cut out by the two supporting eigen-projections, and confirms that all $512\times2\times2\times11=22{,}528$ nontrivial translates used by the finite differences at both foci lie outside that box. For~\eqref{eq:beta} with $p=2$ it shows that $h^{-s}\|\rho_0\|_{L^2(0,h)}$, a lower bound for $h^{-s}\|\Delta_h^{N}\rho_0\|_2$, tends to $\infty$, to $(2\lambda_0-1)^{-1/2}$ or to $0$ according as $\lambda_0<$, $=$ or $>s+1/2$, for $s=1,3/2,3$.
+\end{remark}
+
+\begin{proposition}[Mixed derivatives]\label{prop:mixed}
+Assume \eqref{eq:C} and that $A$ has real eigenvectors $v_1,\dots,v_d$ forming a basis, $Av_j=-\gamma_jv_j$, with dual basis $\ell_1,\dots,\ell_d$ ($\ell_jv_l=\delta_{jl}$). Let $\kappa=(\kappa_1,\dots,\kappa_d)$ be nonnegative integers with $|\kappa|>0$, $1\le p<\infty$, and let $W^{\kappa,p}$ be the space of $f\in L^p(\R^d)$ with $\partial^\beta f:=\prod_j\partial_{v_j}^{\beta_j}f\in L^p$ for all $0\le\beta\le\kappa$. Then $\rho_0,\rho_1\in W^{\kappa,p}$ if and only if $\lambda>D(1-1/p)+\sum_j\kappa_j\gamma_j$; and $\rho_i\in W^{\kappa,p}$ implies $\lambda_i>D(1-1/p)+\sum_j\kappa_j\gamma_j$.
+\end{proposition}
+
+\begin{proof}
+Necessity. By Proposition~\ref{prop:stationary}(iii), after changing the signs of $\ell_j$ and $v_j$ together, $\ell_j(x-p_i)\ge0$ for all $j$ on the support of $\mu_i$. Put $h_j=(1+\|\ell_j\|R)e^{-\gamma_jT}$, choose $j_0$ with $\kappa_{j_0}>0$, and let $\Delta=\Delta_{h_{j_0}v_{j_0}}\prod_j\Delta^{\kappa_j}_{h_jv_j}$. For $f\in W^{\kappa,p}$, integrating the mixed derivative over a product of intervals as in Lemma~\ref{lem:difference} gives $\|\Delta f\|_p\le\prod_jh_j^{\kappa_j}\,\|\Delta_{h_{j_0}v_{j_0}}\partial^\kappa f\|_p=o(\prod_jh_j^{\kappa_j})$. A shifted term of $\Delta\rho_i(x)$ has the form $\rho_i(x-\sum_jn_jh_jv_j)$ with some $n_j\ge1$, and then $\ell_j(x-\sum_ln_lh_lv_l-p_i)=\ell_j(x-p_i)-n_jh_j<0$ for $x\in E_T$; so $\Delta\rho_i=\rho_i$ a.e.\ on $E_T$, and H\"older with~\eqref{eq:noswitch} gives $\lambda_i>D(1-1/p)+\sum_j\kappa_j\gamma_j$ as in Proposition~\ref{prop:halfspace}.
+Sufficiency. With $M=e^{TA}$ we have $M^{-1}v_j=e^{\gamma_jT}v_j$, so the pushforward $M_\#f=|\det M|^{-1}f(M^{-1}\cdot)$ satisfies $\partial^\beta(M_\#f)=|\det M|^{-1}e^{T\sum_j\beta_j\gamma_j}(\partial^\beta f)(M^{-1}\cdot)$. Thus Lemma~\ref{lem:operator} holds in $W^{\kappa,p}$ with the factor $e^{D(1-1/p)T}e^{T\sum_j\kappa_j\gamma_j}$, and the proof of Theorem~\ref{thm:sobolev}(a) in Section~\ref{sec:sufficiency} applies verbatim.
+\end{proof}
+
+\section{Sufficient conditions}\label{sec:sufficiency}
+
+Fix $T>0$. For $i,j\in\{0,1\}$ let $\kappa_{ij}(E)=\Pb(Z_T\in E,\ I_T=j\mid I_0=i)$, and let $N_T$ be the number of label jumps in $[0,T]$. By~\eqref{eq:voc}, for a finite measure $\nu=(\nu_0,\nu_1)$ on $\R^d\times\{0,1\}$ the law at time $T$ of the process started from $\nu$ is
+\begin{equation}\label{eq:transition}
+(P_T\nu)_j=\sum_{i}\kappa_{ij}*(M_\#\nu_i),\qquad M=e^{TA}.
+\end{equation}
+This fixed-horizon form, in which the linear part $e^{TA}$ does not depend on the switching history, is where the common linear part is used.
+
+\begin{lemma}\label{lem:rank}
+Split $\kappa_{ij}=\kappa^{<}_{ij}+\kappa^{\ge}_{ij}$ according to $N_T<d$ or $N_T\ge d$. Then each $\kappa^{\ge}_{ij}$ is absolutely continuous.
+\end{lemma}
+
+\begin{proof}
+Fix $i$ and $n\ge d$. On $\{I_0=i,N_T=n\}$ the jump times $S=(S_1,\dots,S_n)$ have a density on $\Delta_n=\{0<s_1<\dots<s_n<T\}$, and $Z_T=Z_n(S)$ with
+\[
+Z_n(s)=\sum_{k:\,m_k=1}\int_{s_k}^{s_{k+1}}e^{(T-u)A}b\,du\qquad(s_0=0,\ s_{n+1}=T),
+\]
+where $m_k$ is the label after $k$ jumps. $Z_n$ extends to an entire function on $\R^n$ with $\partial_{s_k}Z_n(s)=\pm w(s_k)$, $w(t)=e^{(T-t)A}b$; the same derivative appears in~\cite[proof of Lemma~3.7]{BB25}. If $\ell w(t)=0$ on an open interval, then by analyticity $\ell A^jb=0$ for all $j$; since $A$ is invertible, $\operatorname{span}\{A^jb\}=A\operatorname{span}\{A^jp_1\}=\R^d$ by~\eqref{eq:C}, so $\ell=0$. Hence $w$ restricted to any open interval spans $\R^d$. Choose disjoint open intervals $J_1<\dots<J_d$ in $(0,T)$ and inductively $t_k\in J_k$ with $w(t_k)\notin\operatorname{span}\{w(t_1),\dots,w(t_{k-1})\}$. The minor $\det(\partial_{s_1}Z_n,\dots,\partial_{s_d}Z_n)(s)=\pm\det(w(s_1),\dots,w(s_d))$ is real-analytic on $\R^n$ and nonzero when $(s_1,\dots,s_d)=(t_1,\dots,t_d)$, so by Lemma~\ref{lem:analytic} $DZ_n$ has rank $d$ a.e.\ on $\Delta_n$. Lemma~\ref{lem:pushforward} shows that the law of $Z_T$ on $\{I_0=i,N_T=n\}$ is absolutely continuous; summing over $n\ge d$ of the right parity gives $\kappa^\ge_{ij}$.
+\end{proof}
+
+\begin{remark}[Numerical check]\label{rem:num-jacobian}
+The program \file{code/check_switch_jacobian.py} (output in \file{data/switch_jacobian.txt}) checks~\eqref{eq:voc} against a Runge--Kutta solution (errors at most $2\times10^{-12}$), the derivative formula $\partial_{s_k}Z_n=\pm w(s_k)$ against central differences (errors at most $4\times10^{-9}$), and evaluates the minor at $200$ random ordered times, for a Jordan block in $d=3$ and random nonnormal Hurwitz matrices in $d=4,5$; the minor is never zero, while for a noncyclic $p_1$ (control case) it vanishes identically. The program \file{code/determinant_check.py} (output in \file{data/determinants.csv}) checks, for planar similarities $A=-aI+\omega J$ and two jumps, the closed form $|b|^2e^{-a(2T-s_1-s_2)}\sin(\omega(s_2-s_1))$ of the minor against finite differences, including its zero at $\omega(s_2-s_1)=\pi$.
+\end{remark}
+
+\begin{lemma}\label{lem:shortwords}
+For each $i$, $\Pb(N_T<d\mid I_0=i)\le q_T:=e^{-\lambda T}\sum_{n<d}(\Lambda T)^n/n!$.
+\end{lemma}
+
+\begin{proof}
+On $\{N_T=n\}$ the ordered jump times have subdensity at most $\Lambda^ne^{-\lambda T}$ on $\Delta_n$, whose volume is $T^n/n!$.
+\end{proof}
+
+\begin{lemma}\label{lem:operator}
+Let $M$ be invertible, $\nu$ a finite signed measure on $\R^d$ and $Q f=\nu*(M_\#f)$ with $M_\#f=|\det M|^{-1}f(M^{-1}\cdot)$. Let $s=m+\sigma\ge0$ with $m$ an integer and $0\le\sigma<1$.
+\begin{enumerate}
+\item[(a)] For $1\le p<\infty$ and the norm $N_s$ of Lemma~\ref{lem:equivnorm} ($\|\cdot\|_{m,p}$ if $\sigma=0$),
+\[
+N_s(Qf)\le\|\nu\|_\TV\,|\det M|^{-(1-1/p)}\max(1,\|M^{-1}\|)^s\,N_s(f).
+\]
+\item[(b)] For $f\in C^m_b$, $Qf\in C^m_b$ and $\|Qf\|_{m,\infty}\le\|\nu\|_\TV|\det M|^{-1}\max(1,\|M^{-1}\|)^m\|f\|_{m,\infty}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+D^j(M_\#f)=|\det M|^{-1}(D^jf)(M^{-1}\cdot)[M^{-1}\cdot,\dots,M^{-1}\cdot],
+\]
+whose Euclidean norm is at most $|\det M|^{-1}\|M^{-1}\|^j|D^jf|(M^{-1}\cdot)$; the change of variables $y=M^{-1}x$ gives
+\[
+\|D^j(M_\#f)\|_p\le|\det M|^{-(1-1/p)}\|M^{-1}\|^j\|D^jf\|_p .
+\]
+In the same way
+\[
+\omega_p(D^m(M_\#f),t)\le|\det M|^{-(1-1/p)}\|M^{-1}\|^m\omega_p(D^mf,\|M^{-1}\|t),
+\]
+and the substitution $u=\|M^{-1}\|t$ in the integral defining $N_s$ produces the factor $\|M^{-1}\|^\sigma$. Convolution with $\nu$ commutes with derivatives and differences and, by Minkowski's inequality, multiplies $L^p$ norms by at most $\|\nu\|_\TV$; it maps bounded continuous functions to bounded continuous functions by dominated convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sobolev}(a) and Theorem~\ref{thm:Lp}(a)]
+Let $Y$ be $W^{s,p}(\R^d)$ with the norm $N_s$ ($1\le p<\infty$), or $C^k_b(\R^d)$ with $\|\cdot\|_{k,\infty}$ (then put $p=\infty$, $s=k$), and norm pairs by $\|(f_0,f_1)\|_Y=\|f_0\|_Y+\|f_1\|_Y$. Assume $\lambda>D(1-1/p)+s\chi$; for Theorem~\ref{thm:Lp}(a) take $s=0$, $p=1$, where this holds for all rates. Choose $\varepsilon>0$ with $\lambda>D(1-1/p)+s(\chi+\varepsilon)$. Since the eigenvalues of $-A$ have real parts at most $\chi$, $\|e^{-TA}\|\le C_\varepsilon e^{(\chi+\varepsilon)T}$ for $T\ge0$. As $|\det e^{TA}|=e^{-DT}$ and $q_T$ is $e^{-\lambda T}$ times a polynomial in $T$,
+\[
+q_T\,e^{D(1-1/p)T}\max\big(1,\|e^{-TA}\|\big)^s\longrightarrow0\qquad(T\to\infty).
+\]
+Fix $T$ with this quantity and $q_T$ both less than $1/2$. By Lemma~\ref{lem:rank}, $\kappa^\ge_{ij}=k_{ij}\,dz$ with $k_{ij}\in L^1$; given $\eta>0$ choose $\varphi_{ij}\in C_c^\infty(\R^d)$ with $\sum_j\|k_{ij}-\varphi_{ij}\|_1\le\eta$ for each $i$. Split~\eqref{eq:transition} as $P_T=G+B$,
+\[
+(G\nu)_j=\sum_i\varphi_{ij}*(M_\#\nu_i),\qquad (B\nu)_j=\sum_i\beta_{ij}*(M_\#\nu_i),\qquad \beta_{ij}=\kappa^<_{ij}+(k_{ij}-\varphi_{ij})\,dz .
+\]
+By Lemma~\ref{lem:shortwords}, $\sum_j\|\beta_{ij}\|_\TV\le q_T+\eta$ for each $i$. Hence $\|B\nu\|_\TV\le(q_T+\eta)\|\nu\|_\TV$, and by Lemma~\ref{lem:operator}, $\|Bf\|_Y\le(q_T+\eta)e^{D(1-1/p)T}\max(1,\|e^{-TA}\|)^s\|f\|_Y$ on pairs of functions, where $B(f\,dx)=(Bf)\,dx$. For $\eta$ small both operator norms are less than $1$. Since $\mu$ has compact support, $G\mu$ is a pair of $C_c^\infty$ functions, so $G\mu\in Y$. Stationarity gives $\mu=G\mu+B\mu$, hence $\mu=\sum_{j<n}B^jG\mu+B^n\mu$ for every $n$. The partial sums converge in total variation to $\mu$ and in $Y$ to some pair $f$; testing against $C_c^\infty$ functions shows $\mu=f\,dx$. Thus $\rho_i=f_i\in Y$; for $Y=C^k_b$ this is a version in $C^k_b$.
+\end{proof}
+
+For $p=\infty$ this is the scheme of Bena\"im and Bichard~\cite[Section~3]{BB25}, there carried out for the discrete chain observed at the epochs of a Poisson clock of fixed rate ($\alpha$ in the notation of~\cite{BB25})~\cite[Remark~3.2]{BB25}, with $P^n=Q+\Delta$~\cite[Lemma~3.3]{BB25}; here the remainder is measured in $L^p$-based norms, where the pushforward costs exactly $e^{D(1-1/p)T}$.
+
+\section{Nonreal spectrum, equal real parts and Malrieu's example}\label{sec:similarity}
+
+Let $\gamma^+(x)$ be the set of points reached from $x$ in nonnegative time along piecewise constant label paths, and $\Gamma=\bigcap_x\overline{\gamma^+(x)}$ the accessible set of~\cite{BB25}. A real matrix without real eigenvalues has its eigenvalues in complex conjugate pairs, so it exists only in even dimension. If $A=-aI+K$ with $K^{\mathsf T}=-K$, then $e^{tA}=e^{-at}e^{tK}$ with $e^{tK}$ orthogonal, so $|\Phi_i^{-t}(x)-p_i|=e^{at}|x-p_i|$; such an $A$ has no real eigenvalue if and only if $\ker K=\{0\}$.
+
+\begin{lemma}\label{lem:interior}
+If $A$ has no real eigenvalue and \eqref{eq:C} holds, then $p_0,p_1\in\Int\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Fix a unit row vector $\ell$ and put $f(t)=\ell e^{tA}b$. It is not identically zero on $(0,\infty)$: otherwise, by analyticity, $\ell A^jb=0$ for all $j$, and $\operatorname{span}\{A^jb\}=\R^d$ as in Lemma~\ref{lem:rank}. We show that $f(t)>0$ for some $t>0$. Let $-\alpha_k\pm i\omega_k$, $k=1,\dots,q$, be the distinct eigenvalues of $A$, with $\omega_k>0$ (there are no real ones). By the real Jordan form,
+\[
+f(t)=\sum_{k=1}^qe^{-\alpha_kt}\sum_{j\ge0}t^j\big(c_{kj}\cos\omega_kt+d_{kj}\sin\omega_kt\big)
+\]
+with real coefficients, finitely many nonzero. Since $f\not\equiv0$, some pair $(c_{kj},d_{kj})$ is nonzero. Let $\alpha_*$ be the least $\alpha_k$ for which some $(c_{kj},d_{kj})\ne0$, let $m$ be the largest $j$ with $(c_{kj},d_{kj})\ne0$ for some $k$ with $\alpha_k=\alpha_*$, and put
+\[
+h(t)=\sum_{k:\,\alpha_k=\alpha_*}\big(c_{km}\cos\omega_kt+d_{km}\sin\omega_kt\big).
+\]
+Then $f(t)=e^{-\alpha_*t}t^m\big(h(t)+r(t)\big)$ with $r(t)\to0$ as $t\to\infty$, because the remaining terms carry a lower power of $t$ or a faster exponential decay. The $\omega_k$ with $\alpha_k=\alpha_*$ are distinct and positive, so $h$ is a real trigonometric polynomial with positive frequencies and not all coefficients zero. Its mean over $[T,T+L]$ tends to $0$ as $L\to\infty$, uniformly in $T$. Expanding the square,
+\[
+h^2=c_*+h_2,\qquad c_*=\tfrac12\sum_{k:\,\alpha_k=\alpha_*}(c_{km}^2+d_{km}^2)>0,
+\]
+where $h_2$ is a trigonometric polynomial with frequencies $2\omega_k$ and $\omega_k\pm\omega_l$ ($k\ne l$), all nonzero; so the mean of $h^2$ over $[T,T+L]$ tends to $c_*$ as $L\to\infty$. Put $\bar h=\sup|h|$ and $\eta=\min\big(1,c_*/(2(1+\bar h))\big)$, and suppose that $h\le\eta$ on $[T,\infty)$. With $h^\pm=\max(\pm h,0)$ and $\langle\cdot\rangle_L$ the mean over $[T,T+L]$, we get $\langle h^+\rangle_L\le\eta$, $\langle h^-\rangle_L=\langle h^+\rangle_L-\langle h\rangle_L\le\eta-\langle h\rangle_L$, and
+\[
+\langle h^2\rangle_L=\langle(h^+)^2\rangle_L+\langle(h^-)^2\rangle_L\le\eta\langle h^+\rangle_L+\bar h\langle h^-\rangle_L\le(1+\bar h)\eta-\bar h\langle h\rangle_L .
+\]
+Letting $L\to\infty$ gives $c_*\le(1+\bar h)\eta\le c_*/2$, a contradiction. Hence $h(t)>\eta$ for arbitrarily large $t$, and choosing such a $t$ with $|r(t)|<\eta$ gives $f(t)>0$.
+
+Hence for each unit $\ell$ there is $t>0$ with $\ell e^{tA}b>0$; this inequality persists for nearby $\ell$, so by compactness of the sphere there are finitely many $0<t_1<\dots<t_N$ such that $\max_k\ell e^{t_kA}b>0$ for all unit $\ell$, and $0$ is interior to the convex hull of the $w_k=e^{t_kA}b$. Put $T_1=t_N+1$ and, for a label path $u\in\{0,1\}$ on $[0,T_1]$ (the indicator of mode $1$), $\mathcal Z(u)=\int_0^{T_1}e^{(T_1-r)A}b\,u(r)\,dr$. The set $\mathcal R$ of $\mathcal Z(u)$ over measurable $u$ with values in $[0,1]$ is convex and contains $0$, and the values of $\mathcal Z$ over binary piecewise constant $u$ are dense in $\mathcal R$: on a fine partition, replace $u$ on each cell by the indicator of an initial subinterval of the same integral, and use the uniform continuity of $r\mapsto e^{(T_1-r)A}b$. A pulse $u=\mathbf 1_{[T_1-t_k,T_1-t_k+\epsilon]}$ gives $\mathcal Z(u)=\epsilon(w_k+O(\epsilon))$; for small $\epsilon$ the convex hull of these $N$ points, which lies in $\mathcal R$, contains a ball $B(0,2\delta)$. From any $x$, follow mode $0$ for a time $t$ with $|e^{(t+T_1)A}x|<\delta$ and put $y=e^{tA}x$; then run $u$ on $[0,T_1]$: the endpoint is $e^{T_1A}y+\mathcal Z(u)$ with $|e^{T_1A}y|<\delta$, so $B(0,\delta)\subset\overline{\gamma^+(x)}$ for every $x$, and $p_0=0\in\Int\Gamma$. The map $x\mapsto p_1-x$ exchanges the two fields, so it maps $\Gamma$ onto itself and $p_1\in\Int\Gamma$.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+Assume that $A$ has no real eigenvalue and that \eqref{eq:C} holds. Let $\vartheta>0$ and $C_\vartheta\ge1$ satisfy $\|e^{-tA}\|\le C_\vartheta e^{\vartheta t}$ for all $t\ge0$; such constants exist for every $\vartheta>\chi$, and for $A=-aI+K$ as above one may take $\vartheta=a$, $C_\vartheta=1$. There are $c,r_0>0$, not depending on $\vartheta$, such that for $i\in\{0,1\}$ and a.e.\ $x$ with $0<|x-p_i|<r_0/C_\vartheta$
+\[
+\rho_i(x)\ge c\int_0^{\vartheta^{-1}\log(r_0/(C_\vartheta|x-p_i|))}e^{(D-\lambda_i)t}\,dt .
+\]
+In particular, if $\lambda_i\le D$ then $\rho_i(x)\ge(c/\vartheta)\log(r_0/(C_\vartheta|x-p_i|))$ for a.e.\ such $x$.
+\end{lemma}
+
+\begin{proof}
+Here $d\ge2$ is even, since a real matrix without real eigenvalues exists only in even dimension, so~\cite{BB25} applies. By Bena\"im and Bichard~\cite[Proposition~2.1]{BB25}, $\rho_{1-i}$ has a lower semicontinuous version $\tilde\rho_{1-i}$ with $\{\tilde\rho_{1-i}>0\}=\Int\Gamma$. By Lemma~\ref{lem:interior} choose $r_0$ with $\overline B(p_i,r_0)\subset\Int\Gamma$ for $i=0,1$; then $c_0=\min_i\min_{\overline B(p_i,r_0)}\tilde\rho_{1-i}>0$, a lower semicontinuous function attaining its minimum on a compact set. The set $\mathcal N=\{y:\rho_{1-i}(y)<c_0\}\cap\overline B(p_i,r_0)$ is null, and since each $\Phi_i^{-t}$ is a diffeomorphism, Fubini shows that for a.e.\ $x$ the set of $t$ with $\Phi_i^{-t}x\in\mathcal N$ is null. As $|\Phi_i^{-t}x-p_i|=|e^{-tA}(x-p_i)|\le C_\vartheta e^{\vartheta t}|x-p_i|\le r_0$ for $0\le t\le\vartheta^{-1}\log(r_0/(C_\vartheta|x-p_i|))$, Lemma~\ref{lem:lastentry} gives the bound with $c=\min(\lambda_0,\lambda_1)c_0$. If $\lambda_i\le D$ the integrand is at least $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:annuli}
+Let $d\ge2$, $1<p<\infty$, $s>0$ with $sp=d$, $f\in W^{s,p}(\R^d)$ and $z\in\R^d$. Let $m_j$ be the mean of $f$ over $A_j=\{2^{-j-1}\le|x-z|<2^{-j}\}$. Then $m_{j+1}-m_j\to0$, hence $m_j=o(j)$.
+\end{lemma}
+
+\begin{proof}
+If $s<1$: by Jensen, $|m_{j+1}-m_j|^p$ is at most the mean of $|f(x)-f(y)|^p$ over $A_{j+1}\times A_j$. There $|x-y|^{d+sp}=|x-y|^{2d}\le4^d2^{-2jd}\le C|A_j||A_{j+1}|$, so $|m_{j+1}-m_j|^p\le C\iint_{A_{j+1}\times A_j}|f(x)-f(y)|^p|x-y|^{-d-sp}dx\,dy\to0$, since these sets are disjoint for different $j$. If $s\ge1$: first, $\nabla f\in L^d$. For $s=1$ this is $p=d$; for $s>1$, $\partial_lf\in W^{s-1,p}$ with $(s-1)p<d$, and~\eqref{eq:embedding} gives $\partial_lf\in L^q$ with $1/q=1/p-(s-1)/d=1/d$. Let $U=\{1/4<|y|<1\}$, connected since $d\ge2$, and $U_j=z+2^{-j}U\supset A_j\cup A_{j+1}$. The Poincar\'e inequality on $U$~\cite[Section~5.8.1, Theorem~1]{Eva10} and scaling give $\|f-f_{U_j}\|_{L^1(U_j)}\le C2^{-j}\|\nabla f\|_{L^1(U_j)}\le C2^{-j}|U_j|^{1-1/d}\|\nabla f\|_{L^d(U_j)}$. Dividing by $|A_j|\asymp|A_{j+1}|\asymp2^{-jd}$ gives $|m_j-f_{U_j}|+|m_{j+1}-f_{U_j}|\le C\|\nabla f\|_{L^d(U_j)}\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:similarity}]
+(a) Here $D=da$ and $\chi=a$. Sufficiency is Theorem~\ref{thm:sobolev}(a) with $\chi=a$. Suppose $\rho_i\in W^{s,p}$. If $sp<d$, Proposition~\ref{prop:embedding}(a) gives $\lambda_i>D(1-1/p)+sD/d=D(1-1/p)+sa$. Let $sp=d$, so the claim is $\lambda_i>D(1-1/p)+(d/p)a=D$. If $A$ has a real eigenvalue, it equals $-a$, and a real row vector $\ell\ne0$ with $\ell A=-a\ell$ exists; Proposition~\ref{prop:halfspace}(a) with $\gamma=a$ gives $\lambda_i>D(1-1/p)+sa=D$. If $A$ has no real eigenvalue, then $d\ge2$; suppose $\lambda_i\le D$. Fix $\vartheta>\chi$ and $C_\vartheta$ as in Lemma~\ref{lem:lower}. For large $j$ every $x\in A_j=\{2^{-j-1}\le|x-p_i|<2^{-j}\}$ has $|x-p_i|<r_0/C_\vartheta$ and $\log(r_0/(C_\vartheta|x-p_i|))>j\log2+\log(r_0/C_\vartheta)$, so Lemma~\ref{lem:lower} gives $m_j\ge(c/\vartheta)(j\log2+\log(r_0/C_\vartheta))$ for the means $m_j$ of $\rho_i$ over $A_j$. This contradicts $m_j=o(j)$ from Lemma~\ref{lem:annuli}.
+(b) Sufficiency is Theorem~\ref{thm:sobolev}(a) with $k=0$. Suppose $\rho_i$ has a continuous version. If $A$ has a real eigenvalue $-\gamma$, Proposition~\ref{prop:halfspace}(b) with $k=0$ gives $\lambda_i>D$. Otherwise, if $\lambda_i\le D$, (c) shows that $\rho_i$ is not essentially bounded near $p_i$, whereas a continuous version is bounded on compact sets; so $\lambda_i>D$.
+(c) Lemma~\ref{lem:lower} with some $\vartheta>\chi$ gives the bound with $c/\vartheta$ in place of $c$ and $r_0/C_\vartheta$ in place of $r_0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:malrieu}]
+Here $A=-I+K$ with $K=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ invertible, so the eigenvalues of $A$ are $-1\pm i$, and $\det(p_1,Ap_1)=1$, so~\eqref{eq:C} holds, $D=2$ and $a=\chi=1$. Apply Theorem~\ref{thm:Lp} and Theorem~\ref{thm:similarity}; $sp\le2$ is $s\le2/p$, and $s=1$ gives $1<p\le2$.
+\end{proof}
+
+\begin{proposition}\label{prop:image}
+In Malrieu's example~\eqref{eq:malrieu} let $\lambda_0\le1$ and $s>0$, and put $z=\Phi_1^s(0)$. There are $c,r_1>0$ such that for a.e.\ $x$ with $r=|x-z|<r_1$
+\[
+\rho_1(x)\ge c\,r^{\lambda_0-1}\ \ \text{if }\lambda_0<1,\qquad \rho_1(x)\ge c\log(1/r)\ \ \text{if }\lambda_0=1 .
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:lower} with $D=2$, $\vartheta=a=1$, $C_\vartheta=1$ and $\lambda_0<2$, $\rho_0(y)\ge c'((r_0/|y|)^{2-\lambda_0}-1)/(2-\lambda_0)\ge c''|y|^{\lambda_0-2}$ for a.e.\ $|y|\le r_0/2$. Fix $0<\delta<s$. For $|t-s|<\delta$, $|\Phi_1^{-t}x-\Phi_1^{-t}z|=e^t|x-z|\le e^{s+\delta}r$ and $|\Phi_1^{-t}z|=|\Phi_1^{s-t}(0)-\Phi_1^0(0)|\le C|t-s|$, so $|\Phi_1^{-t}x|\le C(r+|t-s|)\le r_0/2$ once $\delta$ and $r_1$ are small. By Lemma~\ref{lem:lastentry} (the null-set issue is handled as in Lemma~\ref{lem:lower}),
+\[
+\rho_1(x)\ge\lambda_0e^{-|2-\lambda_1|(s+\delta)}c''C^{\lambda_0-2}\int_{-\delta}^{\delta}(r+|\tau|)^{\lambda_0-2}\,d\tau ,
+\]
+and the integral is at least $c\,r^{\lambda_0-1}$ if $\lambda_0<1$ and at least $2\log((r+\delta)/r)$ if $\lambda_0=1$.
+\end{proof}
+
+\section*{Open problems}
+
+1. \emph{Boundedness at the critical rate when the fastest eigenvalue is real.} In the model of~\cite{BHLM21} with $\lambda_0=\alpha+\beta$ and $\lambda_1>\alpha+\beta$, is $\rho_0$ essentially bounded near the origin? By Theorem~\ref{thm:sobolev}(b) with $\gamma=\alpha$ and $k=0$ it has no continuous version, and~\cite[Remark~1]{BHLM21} lists such critical cases as open. The proof stops for two reasons. At $p=\infty$, H\"older's inequality in Proposition~\ref{prop:Lpnec} gives only $\lambda_0\ge D$; the finite-difference argument detects discontinuity, not unboundedness. The logarithmic lower bound of Lemma~\ref{lem:lower} uses that the focus is interior to the accessible set, while here it lies on the boundary of the support, where the incoming density $\rho_1$ may vanish. The answer depends on the geometry: in $d=1$ the critical density is bounded (Remark~\ref{rem:bounded}), and when $A$ has no real eigenvalue it is not (Theorem~\ref{thm:similarity}(c)).
+
+2. \emph{Higher derivatives in Malrieu's example.} For~\eqref{eq:malrieu} and $sp>2$, is $\lambda>2-2/p+s$ necessary for $\rho_0,\rho_1\in W^{s,p}$, and is $\lambda>2+k$ necessary for $C^k$ versions, $k\ge1$? Sufficiency is~\cite[Theorem~2.2]{BB25} and Theorem~\ref{thm:sobolev}(a). The proof of necessity stops because $A$ has no real left eigenvector, so the half-space argument of Proposition~\ref{prop:halfspace} has no supporting hyperplane at the focus. The other obstruction used, Lemma~\ref{lem:lower}, gives a lower bound that blows up only when $\lambda_i\le D=2$. When $sp>2$ the conjectured threshold $2-2/p+s$ exceeds $2$, and in the range $2<\lambda_i\le2-2/p+s$ the lemma only bounds $\rho_i$ below by a positive constant, which says nothing about derivatives. An answer requires a lower bound on derivatives near the focus, or near the curve $\{\Phi_1^t(0)\}$ of Proposition~\ref{prop:image}.
+
+3. \emph{Nonreal fastest eigenvalues and unequal real parts.} Let $d\ge3$ and suppose that the eigenvalues of $A$ do not all have the same real part and that those with real part $-\chi$ are nonreal; for example, eigenvalues $-2\pm i$ and $-1$. (Continuity is settled for every $A$ by Theorem~\ref{thm:similarity}(b), and equal real parts are covered by Theorem~\ref{thm:similarity}(a) for $sp\le d$.) Here $D=5$. Proposition~\ref{prop:halfspace} gives necessity of $\lambda_i>D(1-1/p)+s$ for all $s,p$; Proposition~\ref{prop:embedding} improves this to $\lambda_i>D(1-1/p)+5s/3$ when $1<p<\infty$ and $sp<3$; sufficiency holds with $\chi=2$. What is the exact $W^{s,p}$ threshold? The half-space argument sees only the real eigenvalue $-1$, and the embedding argument sees only the average rate $D/d$. Because $A$ has a real eigenvalue, the focus lies on the boundary of the support, in a supporting hyperplane, so the interior lower bound of Lemma~\ref{lem:lower} is not available. When $A$ has no real eigenvalue but unequal real parts ($d\ge4$, for example eigenvalues $-1\pm i$ and $-3\pm2i$), Lemma~\ref{lem:lower} applies, and the argument for $sp=d$ in the proof of Theorem~\ref{thm:similarity}(a) gives $\lambda_i>D$ there, but the necessary conditions still involve $D/d<\chi$ and do not meet the sufficient condition. What is missing in both cases is an obstruction to derivatives in the fast rotating plane, which sees $\chi$ instead of $D/d$.
+
+4. \emph{Different linear parts.} Let $F_i(x)=A_i(x-p_i)$ with two Hurwitz matrices $A_0\ne A_1$ such that the Lie algebra generated by $F_0,F_1$ contains all translations, and assume a stationary law exists. The no-switch argument gives, for each mode, $\rho_i\in L^p\Rightarrow\lambda_i>(1-1/p)(-\tr A_i)$, exactly as in Proposition~\ref{prop:Lpnec}. Is the converse true in the joint form: both densities are in $L^p$ whenever $\lambda_i>(1-1/p)(-\tr A_i)$ for both $i$, and in $W^{s,p}$ whenever $\lambda_i>(1-1/p)(-\tr A_i)+s\chi_i$ for both $i$, with $\chi_i$ the fastest contraction rate of $A_i$? A per-mode form of the Sobolev statement is false. In Malrieu's one-dimensional Example~4.6~\cite{Mal15} with contraction rates $(1,2)$ and rates $(\lambda_0,\lambda_1)=(1/4,8)$, $\rho_1(x)=cx^{1/4}(1-x)^3$ is not in $W^{1,2}$ although $\lambda_1=8>(-\tr A_1)/2+2=3$. The joint form is consistent with this example because the mode-$0$ condition fails. The proof of Section~\ref{sec:sufficiency} stops at~\eqref{eq:transition}. With different linear parts the time-$T$ map is $x\mapsto M(\text{path})x+z(\text{path})$, so the transition is not a convolution after a fixed pushforward. One would need smoothing jointly in $(M,z)$, and determinant and inverse-norm bounds along few-switch paths with exponent $\sum_it_i\tr A_i$, where $t_i$ is the time spent in mode $i$.
+
+5. \emph{More than two modes.} For an irreducible chain on $m\ge3$ labels with common $A$ and centers $p_1,\dots,p_m$, what is the exact $L^p$ threshold? For a set $S$ of labels let $H_S$ be the smallest $A$-invariant subspace containing $\{p_j-p_k:j,k\in S\}$. Histories with many jumps inside $S$ produce no smoothing transverse to $H_S$, so Lemma~\ref{lem:rank} fails (many jumps need not give rank $d$) and the nonsmoothing part is no longer the event $\{N_T<d\}$ of Lemma~\ref{lem:shortwords}. The probability of staying in $S$ decays at the rate $r_S$ of the chain killed on leaving $S$, not at the rate $\lambda$. Natural candidate condition: $r_S>(1-1/p)D_S$ for every nonempty $S$ with $H_S\ne\R^d$, where $D_S$ is minus the trace of the map induced by $A$ on $\R^d/H_S$ (for $S=\{j\}$ this is $r_S=\lambda_j$, $D_S=D$). The proof would need an induction over the lattice of center subspaces, which is not carried out here.
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:num-beta}, \ref{rem:num-boundary} and~\ref{rem:num-jacobian}, which check the beta stationary law and the last-entry identity, the exterior translations and critical difference norms, and the switch-time Jacobians, are in the directory \file{code/} accompanying the source of this paper, and their outputs are in \file{data/}. They use only the Python standard library.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:Lp} and~\ref{thm:sobolev}, Theorem~\ref{thm:similarity} for $A=-aI+K$ with $K$ skew-symmetric, the other propositions and the programs \file{determinant_check.py} and \file{check_real_boundary.py} were produced by an agent running OpenAI's Codex (GPT-6.2). In revision an agent running Anthropic's Claude proved Proposition~\ref{prop:embedding} extended Theorem~\ref{thm:similarity} beyond matrices of that form, and proved Lemmas~\ref{lem:interior} and~\ref{lem:lower} for every matrix without real eigenvalues. Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the programs \file{check_beta_law.py} and \file{check_switch_jacobian.py}. No proof assistant was used. The model and the question are due to Malrieu~\cite{Mal15}; existence, uniqueness, absolute continuity and positivity of the density are recorded by Bena\"im and Bichard~\cite[Proposition~2.1]{BB25} as consequences of earlier results~\cite{BH12,BLMZ15,BHS18,BT24}, and the $C^r$ criterion and the decomposition method are due to Bena\"im and Bichard~\cite{BB25}; the blow-up results and the lower semicontinuous densities are due to Bena\"im and Tough~\cite{BT24,BT25}; the diagonal planar model and its boundedness results are due to Bakhtin, Hurth, Lawley and Mattingly~\cite{BHLM21}; and the last-entry identity is due to Bakhtin, Hurth and Mattingly~\cite{BHM15}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AF03}
+R.~A.~Adams and J.~J.~F.~Fournier,
+\emph{Sobolev Spaces}, 2nd ed.,
+Pure and Applied Mathematics \textbf{140}, Elsevier/Academic Press, Amsterdam, 2003.
+
+\bibitem{BH12}
+Y.~Bakhtin and T.~Hurth,
+\emph{Invariant densities for dynamical systems with random switching},
+Nonlinearity \textbf{25} (2012), no.~10, 2937--2952. \url{https://doi.org/10.1088/0951-7715/25/10/2937}; arXiv:1203.5744.
+
+\bibitem{BHLM21}
+Y.~Bakhtin, T.~Hurth, S.~D.~Lawley and J.~C.~Mattingly,
+\emph{Singularities of invariant densities for random switching between two linear ODEs in 2D},
+SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{20} (2021), no.~4, 1917--1958. \url{https://doi.org/10.1137/20M1364345}; arXiv:2009.01299v1 (statement and section numbers cited from this version).
+
+\bibitem{BHM15}
+Y.~Bakhtin, T.~Hurth and J.~C.~Mattingly,
+\emph{Regularity of invariant densities for 1D systems with random switching},
+Nonlinearity \textbf{28} (2015), no.~11, 3755--3787. \url{https://doi.org/10.1088/0951-7715/28/11/3755}; arXiv:1406.5425.
+
+\bibitem{BB25}
+M.~Bena\"im and A.~Bichard,
+\emph{Regularity of invariant densities for random switching between two linear ODEs in $\mathbb R^d$},
+SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{24} (2025), no.~3, 2473--2488. \url{https://doi.org/10.1137/24M1696172}; arXiv:2406.17891v2 (statement numbers cited from this version).
+
+\bibitem{BHS18}
+M.~Bena\"im, T.~Hurth and E.~Strickler,
+\emph{A user-friendly condition for exponential ergodicity in randomly switched environments},
+Electron.\ Commun.\ Probab.\ \textbf{23} (2018), paper no.~44, 1--12. \url{https://doi.org/10.1214/18-ECP148}; arXiv:1803.03456v4 (statement numbers cited from this version).
+
+\bibitem{BLMZ15}
+M.~Bena\"im, S.~Le~Borgne, F.~Malrieu and P.-A.~Zitt,
+\emph{Qualitative properties of certain piecewise deterministic Markov processes},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{51} (2015), no.~3, 1040--1075. \url{https://doi.org/10.1214/14-AIHP619}; arXiv:1204.4143.
+
+\bibitem{BT24}
+M.~Bena\"im and O.~Tough,
+\emph{On invariant distributions of Feller Markov chains with applications to dynamical systems with random switching},
+Probab.\ Theory Related Fields \textbf{192} (2025), no.~3--4, 1283--1324 (published online 2024). \url{https://doi.org/10.1007/s00440-024-01307-y}; Correction, ibid.\ \textbf{193} (2025), 623--624, \url{https://doi.org/10.1007/s00440-025-01411-7}; arXiv:2310.17543v7 (statement numbers cited from this version).
+
+\bibitem{BT25}
+M.~Bena\"im and O.~Tough,
+\emph{Regularity of the stationary density for systems with fast random switching},
+Nonlinearity \textbf{38} (2025), no.~8, 085012. \url{https://doi.org/10.1088/1361-6544/adeef8}; arXiv:2212.03632v2 (statement numbers cited from this version).
+
+\bibitem{DPV12}
+E.~Di~Nezza, G.~Palatucci and E.~Valdinoci,
+\emph{Hitchhiker's guide to the fractional Sobolev spaces},
+Bull.\ Sci.\ Math.\ \textbf{136} (2012), no.~5, 521--573. \url{https://doi.org/10.1016/j.bulsci.2011.12.004}; arXiv:1104.4345.
+
+\bibitem{Eva10}
+L.~C.~Evans,
+\emph{Partial Differential Equations}, 2nd ed.,
+Graduate Studies in Mathematics \textbf{19}, American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{Mal15}
+F.~Malrieu,
+\emph{Some simple but challenging Markov processes},
+Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{24} (2015), no.~4, 857--883. \url{https://doi.org/10.5802/afst.1468}; arXiv:1412.7516.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
